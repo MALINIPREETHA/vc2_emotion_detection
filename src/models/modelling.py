@@ -95,7 +95,7 @@ def main() -> None:
         max_depth = params["modelling"]["max_depth"]
 
         # Load training data
-        x_train, y_train = load_training_data("data/interim/train_bow.csv")
+        x_train, y_train = load_training_data("data/interim/train_tfidf.csv")
 
         # Train the Random Forest model
         model = train_model(x_train, y_train, n_estimators, max_depth)

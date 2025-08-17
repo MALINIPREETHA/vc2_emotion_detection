@@ -100,7 +100,7 @@ def main() -> None:
         # Load trained model
         model = load_model("models/random_forest_model.pkl")
         # Load test data
-        test_data = load_test_data("data/interim/test_bow.csv")
+        test_data = load_test_data("data/interim/test_tfidf.csv")
         # Evaluate model
         metrics = evaluate_model(model, test_data)
         # Save metrics to JSON file

@@ -52,31 +52,31 @@ stages:
       size: 338400
     - path: src/data/features.py
       hash: md5
-      md5: c2239f2ff7d5d08ddaaa498ac8e74ded
-      size: 4685
+      md5: c1d8c43c9d40d2235d6eddb384ee8531
+      size: 4698
     params:
       params.yaml:
         features.max_features: 1100
     outs:
-    - path: data/interim/test_bow.csv
+    - path: data/interim/test_tfidf.csv
       hash: md5
-      md5: 5c1cb8948ecd647fd8118828344ede77
-      size: 9144644
-    - path: data/interim/train_bow.csv
+      md5: febcd3673305cdba20599635ca283217
+      size: 18611000
+    - path: data/interim/train_tfidf.csv
       hash: md5
-      md5: 7a10c6706075f2ad742f9eb7a81b0038
-      size: 13713666
+      md5: c6bb25de30e49f6da691a934379e2165
+      size: 27925985
   model_training:
     cmd: python src/models/modelling.py
     deps:
-    - path: data/interim/train_bow.csv
+    - path: data/interim/train_tfidf.csv
       hash: md5
-      md5: 7a10c6706075f2ad742f9eb7a81b0038
-      size: 13713666
+      md5: c6bb25de30e49f6da691a934379e2165
+      size: 27925985
     - path: src/models/modelling.py
       hash: md5
-      md5: ce546cddbcc8409f08592491099e29c7
-      size: 3719
+      md5: 883da22a4fa351cf6574084169b0821c
+      size: 3721
     params:
       params.yaml:
         modelling.max_depth: 10
@@ -84,25 +84,25 @@ stages:
     outs:
     - path: models/random_forest_model.pkl
       hash: md5
-      md5: d5c27bf851753a34a9c2c93ea2846986
-      size: 1023859
+      md5: 094ff92301f6c12f503e356b7dd95299
+      size: 965290
   model_evaluation:
     cmd: python src/models/model_evaluation.py
     deps:
-    - path: data/interim/test_bow.csv
+    - path: data/interim/test_tfidf.csv
       hash: md5
-      md5: 5c1cb8948ecd647fd8118828344ede77
-      size: 9144644
+      md5: febcd3673305cdba20599635ca283217
+      size: 18611000
     - path: models/random_forest_model.pkl
       hash: md5
-      md5: d5c27bf851753a34a9c2c93ea2846986
-      size: 1023859
+      md5: 094ff92301f6c12f503e356b7dd95299
+      size: 965290
     - path: src/models/model_evaluation.py
       hash: md5
-      md5: 533b9d92bf234012a1b884215e78a287
-      size: 3654
+      md5: d0d772ada1da8fe116a1047cac368cdb
+      size: 3656
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 74ef05bd0a0e5cf9671350b397a77e9a
+      md5: 49d0ed30f0d35129ac1c5f112540d2e0
       size: 149
